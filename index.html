@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Abduction of Europa</title>
+    <style>
+        :root {
+            --primary: #1a2a3a;
+            --accent: #d4af37;
+            --light: #fdfcf0;
+            --white: #ffffff;
+            --gray: #bdc3c7;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--light);
+            color: var(--primary);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Flags Header */
+        .lang-bar {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            background: var(--white);
+            width: 100%;
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .flag {
+            font-size: 28px;
+            cursor: pointer;
+            transition: transform 0.2s, filter 0.2s;
+            filter: grayscale(60%);
+            border-bottom: 3px solid transparent;
+        }
+
+        .flag.active-flag {
+            filter: grayscale(0%);
+            transform: scale(1.2);
+            border-bottom: 3px solid var(--accent);
+        }
+
+        header {
+            text-align: center;
+            padding: 30px 20px;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 1.5rem;
+            color: var(--primary);
+            border-bottom: 2px solid var(--accent);
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 450px;
+            margin-top: 10px;
+        }
+
+        /* Screens */
+        .screen {
+            display: none;
+            background: var(--white);
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            animation: slideUp 0.4s ease-out;
+        }
+
+        .active { display: block; }
+
+        /* Buttons */
+        button {
+            width: 100%;
+            padding: 18px;
+            margin: 12px 0;
+            border: none;
+            border-radius: 12px;
+            background-color: var(--primary);
+            color: var(--white);
+            font-size: 17px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        button:active { transform: scale(0.96); }
+
+        .back-btn {
+            background-color: var(--accent);
+            color: var(--primary);
+            margin-top: 30px;
+        }
+
+        h2 { color: var(--accent); margin-top: 0; }
+        p { line-height: 1.7; font-size: 1.1rem; text-align: justify; }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="lang-bar">
+    <span class="flag active-flag" onclick="changeLanguage('el', this)" title="Ελληνικά">🇬🇷</span>
+    <span class="flag" onclick="changeLanguage('en', this)" title="English">🇬🇧</span>
+    <span class="flag" onclick="changeLanguage('fr', this)" title="Français">🇫🇷</span>
+    <span class="flag" onclick="changeLanguage('it', this)" title="Italiano">🇮🇹</span>
+    <span class="flag" onclick="changeLanguage('es', this)" title="Español">🇪🇸</span>
+</div>
+
+<header>
+    <h1 id="main-title">Η Αρπαγή της Ευρώπης</h1>
+</header>
+
+<div class="container">
+    <div id="main-menu" class="screen active">
+        <button onclick="showContent('myth')">📜 <span id="label-myth">Ο Μύθος</span></button>
+        <button onclick="showContent('symbolism')">🏛️ <span id="label-symbol">Συμβολισμός</span></button>
+        <button onclick="showContent('legacy')">🎨 <span id="label-legacy">Κληρονομιά</span></button>
+    </div>
+
+    <div id="content-screen" class="screen">
+        <h2 id="content-title"></h2>
+        <p id="content-text"></p>
+        <button class="back-btn" onclick="showMenu()">🔙 <span id="label-back">Επιστροφή</span></button>
+    </div>
+</div>
+
+<script>
+    const data = {
+        el: {
+            title: "Η Αρπαγή της Ευρώπης",
+            btnMyth: "Ο Μύθος", btnSymbol: "Συμβολισμός", btnLegacy: "Κληρονομιά", btnBack: "Επιστροφή",
+            myth: { title: "Ο Μύθος", text: "Ο Δίας, θαμπωμένος από την ομορφιά της Ευρώπης, μεταμορφώθηκε σε έναν ήρεμο λευκό ταύρο. Όταν εκείνη ανέβηκε στη ράχη του, εκείνος έτρεξε στη θάλασσα και την μετέφερε στην Κρήτη. Εκεί, κάτω από έναν αειθαλή πλάτανο στη Γόρτυνα, γεννήθηκε η δυναστεία του Μίνωα." },
+            symbolism: { title: "Συμβολισμός", text: "Ο μύθος συμβολίζει την κίνηση του φωτός και του πολιτισμού από την Ανατολή (Φοινίκη) προς τη Δύση. Η Ευρώπη έδωσε το όνομά της στην ήπειρό μας, σηματοδοτώντας τις κοινές μας ρίζες." },
+            legacy: { title: "Κληρονομιά", text: "Από τα αρχαία ψηφιδωτά μέχρι το ελληνικό κέρμα των 2 ευρώ, η Ευρώπη πάνω στον ταύρο παραμένει το απόλυτο σύμβολο της ευρωπαϊκής ενότητας και τέχνης." }
+        },
+        en: {
+            title: "The Abduction of Europa",
+            btnMyth: "The Myth", btnSymbol: "Symbolism", btnLegacy: "Legacy", btnBack: "Back",
+            myth: { title: "The Myth", text: "Zeus, dazzled by Europa's beauty, transformed into a gentle white bull. When she climbed on his back, he rushed into the sea and carried her to Crete. There, under an evergreen plane tree in Gortyn, the Minoan dynasty was born." },
+            symbolism: { title: "Symbolism", text: "The myth symbolizes the movement of light and civilization from the East (Phoenicia) to the West. Europa gave her name to our continent, marking our shared roots." },
+            legacy: { title: "Legacy", text: "From ancient mosaics to the Greek 2-euro coin, Europa on the bull remains the ultimate symbol of European unity and art." }
+        },
+        fr: {
+            title: "L'Enlèvement d'Europe",
+            btnMyth: "Le Mythe", btnSymbol: "Symbolisme", btnLegacy: "Héritage", btnBack: "Retour",
+            myth: { title: "Le Mythe", text: "Zeus, ébloui par la beauté d'Europe, se transforma en un taureau blanc paisible. Lorsqu'elle monta sur son dos, il se précipita dans la mer et l'emmena en Crète. Là, sous un platane à Gortyne, naquit la dynastie de Minos." },
+            symbolism: { title: "Symbolisme", text: "Le mythe symbolise le mouvement de la civilisation de l'Orient (Phénicie) vers l'Occident. Europe a donné son nom à notre continent." },
+            legacy: { title: "Héritage", text: "Des mosaïques anciennes à la pièce grecque de 2 euros, l'image d'Europe reste le symbole ultime de l'unité européenne." }
+        },
+        it: {
+            title: "Il Ratto di Europa",
+            btnMyth: "Il Mito", btnSymbol: "Simbolismo", btnLegacy: "Eredità", btnBack: "Indietro",
+            myth: { title: "Il Mito", text: "Zeus, abbagliato dalla bellezza di Europa, si trasformò in un mite toro bianco. Quando lei salì sul suo dorso, lui corse in mare e la portò a Creta. Lì nacque la dinastia minoica." },
+            symbolism: { title: "Simbolismo", text: "Il mito simboleggia lo spostamento della civiltà dall'Oriente all'Occidente. Europa ha dato il suo nome al nostro continente." },
+            legacy: { title: "Eredità", text: "Dai mosaici antichi alla moneta da 2 euro, Europa sul toro rimane il simbolo dell'identità europea." }
+        },
+        es: {
+            title: "El Rapto de Europa",
+            btnMyth: "El Mito", btnSymbol: "Simbolismo", btnLegacy: "Legado", btnBack: "Volver",
+            myth: { title: "El Mito", text: "Zeus, deslumbrado por la belleza de Europa, se transformó en un manso toro blanco. La llevó a Creta, donde bajo un plátano en Gortina, comenzó la dinastía de Minos." },
+            symbolism: { title: "Simbolismo", text: "El mito simboliza el paso de la civilización de Oriente a Occidente. Europa dio su nombre a nuestro continente." },
+            legacy: { title: "Legado", text: "Desde los mosaicos antiguos hasta la moneda de 2 euros, Europa sobre el toro es el símbolo de la unidad europea." }
+        }
+    };
+
+    let currentLang = 'el';
+
+    function changeLanguage(lang, element) {
+        currentLang = lang;
+        
+        // Update active flag style
+        document.querySelectorAll('.flag').forEach(f => f.classList.remove('active-flag'));
+        element.classList.add('active-flag');
+
+        updateUI();
+        showMenu();
+    }
+
+    function updateUI() {
+        const l = data[currentLang];
+        document.getElementById('main-title').innerText = l.title;
+        document.getElementById('label-myth').innerText = l.btnMyth;
+        document.getElementById('label-symbol').innerText = l.btnSymbol;
+        document.getElementById('label-legacy').innerText = l.btnLegacy;
+        document.getElementById('label-back').innerText = l.btnBack;
+    }
+
+    function showContent(section) {
+        const l = data[currentLang];
+        document.getElementById('main-menu').classList.remove('active');
+        document.getElementById('content-screen').classList.add('active');
+        document.getElementById('content-title').innerText = l[section].title;
+        document.getElementById('content-text').innerText = l[section].text;
+        window.scrollTo(0, 0);
+    }
+
+    function showMenu() {
+        document.getElementById('content-screen').classList.remove('active');
+        document.getElementById('main-menu').classList.add('active');
+    }
+</script>
+
+</body>
+</html>
